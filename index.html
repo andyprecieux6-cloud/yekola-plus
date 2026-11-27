@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><title>Yekola+</title>
+<style>
+:root{--pn:#0e0e12;--ln:#24242c;--tx:#f3f3f6;--mu:#8d8d9a;--v:#8b5cf6;--y:#fbbf24;--c:#22d3ee;--r:#f472b6;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#000;color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln)}
+header img{width:34px;height:34px;border-radius:9px}header b{font-size:19px;font-weight:800}header b i{font-style:normal;color:var(--y)}
+header small{display:block;color:var(--mu);font-size:11px;line-height:1.2}
+#st{flex:1;position:relative;overflow:hidden}
+.v{position:absolute;inset:0;overflow-y:auto;padding:14px;transform:translateX(100%);opacity:0;transition:transform .4s cubic-bezier(.22,.9,.3,1),opacity .4s;pointer-events:none}
+.v.on{transform:none;opacity:1;pointer-events:auto}.v.l{transform:translateX(-100%)}
+.v.f{display:flex;flex-direction:column;padding:0;overflow:hidden}
+nav{display:flex;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0);position:relative}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:10px 0 8px;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--c)}nav button.on svg{animation:bn .4s}
+#ind{position:absolute;top:-1px;left:0;width:25%;height:2px;background:linear-gradient(90deg,var(--v),var(--c),var(--y));transition:left .4s cubic-bezier(.22,.9,.3,1)}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .25s,background .2s,border-color .2s}
+button:active{transform:scale(.92)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.p,.s{border-radius:12px;padding:11px 16px;font-weight:700;border:1px solid var(--ln);background:var(--pn)}
+.p{border:0;color:#fff;background:linear-gradient(110deg,var(--v),#6d28d9,var(--c),var(--v));background-size:250% 100%;animation:sh 6s linear infinite}
+.p:hover{box-shadow:0 0 0 4px rgba(139,92,246,.25)}.s:hover{border-color:var(--c)}.w{width:100%;margin:8px 0}
+h2{margin:0 0 10px;font-size:22px}h3{margin:18px 0 8px;font-size:15px;color:var(--y)}.mu,small{color:var(--mu)}.er{color:#f87171}
+input,select,textarea{width:100%;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px;font:inherit;margin:4px 0 10px}
+label{display:block;font-size:13px;color:var(--mu)}label input,label select{color:var(--tx)}
+code{background:#1a1a22;padding:1px 5px;border-radius:4px}
+.chat{flex:1;display:flex;flex-direction:column;min-height:0;height:100%}
+.ms{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;animation:pp .3s both;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:#1a1236;border:1px solid #3b2a73}.m.ai{background:var(--pn);border:1px solid var(--ln)}
+.ld{animation:pl 1s infinite}
+.hi{margin:auto;text-align:center;color:var(--mu)}.hi img{width:72px;border-radius:18px;margin-bottom:8px;animation:fl 3s ease-in-out infinite}
+.cp{display:flex;gap:6px;overflow-x:auto;padding:0 12px 6px}.cp button{flex:none;font-size:13px;padding:6px 11px;border-radius:99px;border:1px solid var(--ln);background:var(--pn)}
+.at{padding:0 12px 6px;display:flex;gap:6px;flex-wrap:wrap}.at span{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:3px 8px;font-size:12px}.at b{padding:0 4px}
+.cb{border-top:1px solid var(--ln);padding:8px 10px;background:#050507}
+.tb{display:flex;gap:6px;margin-bottom:6px}.tb button{width:40px;height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-size:17px}
+.tb button.on{border-color:var(--r);box-shadow:0 0 0 3px rgba(244,114,182,.3);animation:pl 1s infinite}
+.rw{display:flex;gap:8px;align-items:flex-end}.rw textarea{margin:0;resize:none;max-height:110px}
+.sd{width:44px;height:42px;border-radius:12px;border:0;background:var(--v);font-size:18px;color:#fff}
+.dy{display:flex;gap:6px;margin:10px 0}.dy button{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-size:13px}.dy button.on{background:var(--c);color:#000;border-color:var(--c);font-weight:700}
+.nx{padding:10px 12px;border-radius:12px;background:linear-gradient(120deg,#1a1236,#06222b);font-size:14px}
+.it{display:flex;gap:10px;align-items:center;background:var(--pn);border-left:3px solid var(--v);border-radius:10px;padding:9px 12px;margin:8px 0;animation:pp .3s both}
+.it b{font-size:13px;color:var(--c);min-width:92px}.it div{flex:1}.it small{display:block}.it i{font-style:normal;padding:4px 9px;color:var(--mu)}
+.pt img{width:100%;border-radius:12px;margin:6px 0}
+details{border-bottom:1px solid var(--ln);padding:8px 0}summary{cursor:pointer;font-weight:600}summary small{display:block;font-weight:400}
+.gr{display:grid;gap:10px}.cd{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border-radius:16px;background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--a)}
+.cd span{font-size:26px}.cd b{display:block}.cd.x{border-style:dashed;opacity:.55}
+.rr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin:0 0 8px;border-radius:12px;background:var(--pn);border:1px solid var(--ln)}
+.pv{border:1px solid var(--ln);border-radius:12px;padding:10px;margin:0 0 10px}.pv .rw{align-items:center}.pv input{margin:0 0 6px}
+.nm{width:100%;text-align:left;padding:9px 11px;border-radius:10px;border:1px solid var(--ln);background:#000;margin-bottom:8px;font-weight:600}.nm.on{border-color:var(--c);box-shadow:inset 3px 0 var(--c)}
+#pg{position:absolute;inset:0;z-index:5;background:#000;transform:translateX(100%);transition:transform .4s cubic-bezier(.22,.9,.3,1);display:flex;flex-direction:column}#pg.on{transform:none}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ln)}.ph b{font-size:18px}.ph button{background:none;border:0;font-size:22px;padding:0 6px}
+.pb{flex:1;overflow-y:auto;padding:14px}
+#fab{position:fixed;left:0;top:0;z-index:50;width:54px;height:54px;border-radius:50%;border:0;color:#fff;font-weight:800;background:conic-gradient(from 0deg,var(--v),var(--c),var(--y),var(--r),var(--v));box-shadow:0 6px 20px rgba(139,92,246,.5);touch-action:none}
+#fab::after{content:attr(data-l);position:absolute;inset:3px;border-radius:50%;background:#000;display:grid;place-items:center;font-size:14px}#fab.dr{scale:1.12}
+#tt{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:#1c1c24;border:1px solid var(--ln);padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;z-index:99;max-width:90vw;pointer-events:none}#tt.on{opacity:1;transform:translate(-50%,0)}
+#sp{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .6s}
+#sp .lg{position:relative;width:104px;height:104px}#sp img{width:100%;border-radius:26px;animation:pp .9s cubic-bezier(.2,1.4,.4,1) both}
+#sp .lg::before{content:"";position:absolute;inset:-9px;border-radius:34px;background:conic-gradient(var(--v),var(--c),var(--y),var(--r),var(--v));animation:sp 1.6s linear infinite;z-index:-1;filter:blur(2px)}
+#sp h1{margin:0;font-size:34px;font-weight:800;animation:up .7s .4s both}#sp h1 i{font-style:normal;color:var(--y)}
+#sp u{display:block;width:150px;height:3px;background:#222;border-radius:3px;overflow:hidden}#sp u::after{content:"";display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--c));animation:ba 2.1s ease-out both}
+@keyframes pp{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes ba{from{width:0}to{width:100%}}@keyframes sh{to{background-position:-250% 0}}
+@keyframes pl{50%{opacity:.45}}@keyframes fl{50%{transform:translateY(-6px)}}@keyframes bn{40%{transform:translateY(-4px) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}
+.pl,.ib{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:var(--pn);display:grid;place-items:center;padding:0}
+.pl svg,.ib svg,.sd svg,.pp svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{border-color:var(--r);box-shadow:0 0 0 3px rgba(244,114,182,.3);animation:pl 1s infinite}
+.sd{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;font-size:0}
+.rw textarea{border-radius:22px;padding:10px 14px}
+.pp{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 8px}
+.pp button{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--pn);font-size:13px}
+.hi h2{margin:0 0 6px;font-size:26px;color:var(--tx)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}.fr>span:last-child{padding:0 4px}
+.mx{text-align:center;margin:8px 0;font-size:1.08em;overflow-x:auto}.ov{text-decoration:overline}sup,sub{font-size:.75em;line-height:0}
+</style></head><body>
+<div id="sp"><div class="lg"><img src="icon-192.png" alt=""></div><h1>Yekola<i>+</i></h1><u></u></div>
+<div id="app">
+<header><img src="icon-192.png" alt=""><div><b>Yekola<i>+</i></b><small id="hl">Étudier, planifier, progresser</small></div></header>
+<div id="st">
+<section class="v f on" id="chat"></section>
+<section class="v" id="agenda"></section>
+<section class="v" id="exo"></section>
+<section class="v" id="set"></section>
+<div id="pg"></div>
+</div>
+<nav><i id="ind"></i>
+<button class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg>IA</button>
+<button><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Agenda</button>
+<button><svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>Exercices</button>
+<button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Paramètres</button>
+</nav></div>
+<button id="fab" aria-label="Changer d’IA"></button><div id="tt"></div>
+<script>
+/* ---- Maths : vrais symboles à l’affichage ---- */
+const GR={alpha:"α",beta:"β",gamma:"γ",delta:"δ",epsilon:"ε",varepsilon:"ε",theta:"θ",lambda:"λ",mu:"μ",pi:"π",rho:"ρ",sigma:"σ",tau:"τ",phi:"φ",varphi:"φ",omega:"ω",chi:"χ",Delta:"Δ",Sigma:"Σ",Omega:"Ω",Pi:"Π",Theta:"Θ",Lambda:"Λ",Phi:"Φ",times:"×",cdot:"·",div:"÷",pm:"±",mp:"∓",leq:"≤",le:"≤",geq:"≥",ge:"≥",neq:"≠",ne:"≠",approx:"≈",equiv:"≡",sim:"∼",infty:"∞",sum:"∑",prod:"∏",int:"∫",partial:"∂",nabla:"∇",to:"→",rightarrow:"→",leftarrow:"←",Rightarrow:"⇒",Leftarrow:"⇐",Leftrightarrow:"⇔",leftrightarrow:"↔",implies:"⇒",iff:"⇔",land:"∧",wedge:"∧",lor:"∨",vee:"∨",neg:"¬",lnot:"¬",forall:"∀",exists:"∃",in:"∈",notin:"∉",subset:"⊂",subseteq:"⊆",supset:"⊃",cup:"∪",cap:"∩",emptyset:"∅",varnothing:"∅",ldots:"…",dots:"…",cdots:"⋯",angle:"∠",perp:"⊥",circ:"∘",ell:"ℓ",therefore:"∴",setminus:"∖",mid:"∣",langle:"⟨",rangle:"⟩",lfloor:"⌊",rfloor:"⌋",lceil:"⌈",rceil:"⌉",bullet:"•"};
+function mconv(m){
+ for(let i=0;i<6&&/\\[dt]?frac/.test(m);i++)m=m.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+ m=m.replace(/\\sqrt\s*\{([^{}]*)\}/g,'√<span class="ov">$1</span>').replace(/\\sqrt\s*([A-Za-z0-9])/g,"√$1");
+ m=m.replace(/\\(?:bar|overline)\s*\{([^{}]*)\}/g,'<span class="ov">$1</span>').replace(/\\(?:bar|overline)\s*([A-Za-z])/g,'<span class="ov">$1</span>');
+ m=m.replace(/\\hat\s*\{?([A-Za-z])\}?/g,"$1\u0302").replace(/\\tilde\s*\{?([A-Za-z])\}?/g,"$1\u0303");
+ m=m.replace(/\\(?:text|textbf|mathrm|mathit|operatorname|mathbf)\s*\{([^{}]*)\}/g,"$1");
+ m=m.replace(/\\mathbb\s*\{(\w)\}/g,(a,x)=>({R:"ℝ",N:"ℕ",Z:"ℤ",Q:"ℚ",C:"ℂ"}[x]||x));
+ m=m.replace(/\\(?:left|right|big|Big|displaystyle)\b/g,"").replace(/\\(?:,|;|:|!|quad|qquad)/g," ");
+ m=m.replace(/\\([A-Za-z]+)/g,(a,k)=>GR[k]||a);
+ m=m.replace(/\^\{([^{}]*)\}/g,"<sup>$1</sup>").replace(/\^(-?[A-Za-z0-9])/g,"<sup>$1</sup>").replace(/_\{([^{}]*)\}/g,"<sub>$1</sub>").replace(/_([A-Za-z0-9])/g,"<sub>$1</sub>");
+ return m.replace(/\\\\/g," ").replace(/[{}]/g,"")}
+function mathify(t){
+ t=t.replace(/\$\$([\s\S]+?)\$\$/g,(a,m)=>'<div class="mx">'+mconv(m)+'</div>')
+  .replace(/\\\[([\s\S]+?)\\\]/g,(a,m)=>'<div class="mx">'+mconv(m)+'</div>')
+  .replace(/\\\(([\s\S]+?)\\\)/g,(a,m)=>mconv(m))
+  .replace(/\$([^$\n]+?)\$/g,(a,m)=>/[\\^_{}]/.test(m)?mconv(m):a);
+ if(/\\[A-Za-z]{2,}/.test(t))t=mconv(t);
+ return t.replace(/\bsqrt\(/g,"√(").replace(/&lt;=&gt;/g,"⇔").replace(/&lt;=/g,"≤").replace(/&gt;=/g,"≥").replace(/!=/g,"≠").replace(/-&gt;/g,"→").replace(/=&gt;/g,"⇒")
+  .replace(/([A-Za-z0-9)\]])\^(\{[^{}]*\}|-?[A-Za-z0-9]+)/g,(a,b,c)=>b+"<sup>"+c.replace(/^\{|\}$/g,"")+"</sup>")
+  .replace(/(^|[^A-Za-z0-9])([A-Za-z])_(\d+|\{[^{}]*\})/g,(a,p,b,c)=>p+b+"<sub>"+c.replace(/^\{|\}$/g,"")+"</sub>")}
+const RULES="Règles de réponse : ne salue l’étudiant que s’il te salue, une seule fois, puis réponds directement dans le même message. N’écris son prénom qu’une seule fois dans toute la conversation, jamais dans chaque message. Pas d’introduction ni de conclusion inutile, ne reformule pas sa question. Écris toutes les formules en notation mathématique lisible, avec de vrais symboles : x², √, ∑, ∫, ≤, ≥, ≠, ∈, ∧, ∨, ¬, ⇒, ⇔, x̄, σ², π, fractions a/b. N’utilise jamais LaTeX ni les signes de clavier (^, sqrt(), <=, ->, *).";
+const wel=()=>{const p=PR();return "Bienvenue"+(p?", "+p.p+" "+p.n:"")};
+const dataBlob=u=>{const b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:u.slice(5,u.indexOf(";"))})};
+const IC={p:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',f:'<svg viewBox="0 0 24 24"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg>',i:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',m:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',v:'<svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'};
+/* ---- Agenda fiable : heures et jours normalisés, lecture par photo ou par texte, avec toutes les IA ---- */
+function tn(x){const m=/^\s*(\d{1,2})\s*(?:[:hH]\s*(\d{2})?)?\s*$/.exec(String(x==null?"":x));if(!m)return null;const h=+m[1],n=m[2]?+m[2]:0;return h>23||n>59?null:String(h).padStart(2,"0")+":"+String(n).padStart(2,"0")}
+function dn(x){if(typeof x=="number")return x>=0&&x<=6&&x%1==0?x:-1;const t=String(x==null?"":x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();if(/^[0-6]$/.test(t))return +t;return["lun","mar","mer","jeu","ven","sam","dim"].findIndex(d=>t.startsWith(d))}
+const EV=()=>L("yk_ev",[]).filter(e=>e&&e.t!=null).map(e=>({...e,d:dn(e.d),s:tn(e.s),f:tn(e.f)||tn(e.s)})).filter(e=>e.d>=0&&e.s);
+function pj(r){r=String(r).replace(/```json|```/g,"").trim();let j;try{j=JSON.parse(r)}catch(e){j=JSON.parse(r.slice(r.indexOf("{"),r.lastIndexOf("}")+1))}return Array.isArray(j)?{cours:j}:j}
+const plus=(m,t)=>{const x=m.slice(),l=x[x.length-1];x[x.length-1]={role:l.role,content:typeof l.content=="string"?l.content+"\n\n"+t:l.content.concat([{text:t}])};return x};
+const PROMPT='Lis cet emploi du temps. Réponds UNIQUEMENT avec un JSON valide, sans texte autour : {"cours":[{"jour":"lundi","debut":"08:00","fin":"10:00","titre":"","salle":"","prof":""}]}. Les heures sont au format HH:MM sur 24 heures.';
+function vp(){const c=cfg(),V=["app","gemini","claude"];if(V.includes(c.p)&&(c.p=="app"||(c.keys[c.p]||"").trim()))return c.p;return V.find(i=>P[i]&&(i=="app"||(c.keys[i]||"").trim()))||null}
+async function importCours(msgs,pid){
+ let j;
+ try{j=pj(await ai(msgs,pid))}catch(e){if(e&&e.m)throw e;j=pj(await ai(plus(msgs,"Rappel : réponds uniquement avec le JSON valide, sans aucun texte autour."),pid))}
+ const list=Array.isArray(j.cours)?j.cours:Array.isArray(j.courses)?j.courses:[],a=EV(),ok=[];let bad=0;
+ list.forEach((c,i)=>{c=c||{};const d=dn(c.jour),s=tn(c.debut),f=tn(c.fin||c.debut);if(d<0||!s||!f){bad++;return}ok.push({id:Date.now()+"-"+i,d,s,f:f>s?f:s,t:String(c.titre||c.cours||"Cours").slice(0,60),r:String(c.salle||"").slice(0,30),p:String(c.prof||"").slice(0,40)})});
+ if(!ok.length)throw{m:"Aucun cours reconnu : précise le jour et les heures (ex. « Lundi 8h-10h Algèbre »)."};
+ S("yk_ev",a.concat(ok));agenda();
+ return ok.length+" cours ajoutés"+(bad?", "+bad+" ignoré(s)":"")+" : vérifie-les"}
+async function readPhoto(){
+ const img=L("yk_ph",null);if(!img)return toast("Ajoute d’abord la photo de ton horaire");
+ const id=vp();
+ if(!id){const t=$("#tx");if(t){t.closest("details").open=true;t.focus()}return toast("Cette IA ne lit pas les images. Colle ton horaire en texte, ou ajoute une clé Gemini ou Claude.")}
+ toast("Lecture de l’horaire…");
+ try{toast(await importCours([{role:"user",content:[{text:PROMPT},{img}]}],id))}catch(x){toast(x.m||"Lecture impossible : ajoute les cours à la main")}}
+async function readText(){
+ const t=($("#tx")||{}).value;if(!t||!t.trim())return toast("Colle d’abord ton horaire en texte");
+ toast("Lecture en cours…");
+ try{toast(await importCours([{role:"user",content:PROMPT+"\n\n"+t.trim().slice(0,5000)}]))}catch(x){toast(x.m||"Lecture impossible : ajoute les cours à la main")}}
+function autoPlan(){
+ const n=+($("#ah")||{}).value||5,ev=EV(),p=PR(),niv={"Débutant":3,"Intermédiaire":2,"Avancé":1},bag=[];
+ EXO.forEach(x=>{const w=p&&p.lv?niv[p.lv[x.id]]||2:2;for(let i=0;i<w;i++)bag.push(x.n)});
+ const now=new Date(),old=L("yk_rm",[]),out=[],used=new Set();let k=0;
+ for(let r=0;r<3&&out.length<n;r++)for(let o=0;o<7&&out.length<n;o++){
+  const d=new Date(now);d.setDate(d.getDate()+o);const dj=(d.getDay()+6)%7,hrs=dj==5?[9,10,11]:dj==6?[]:[17,18,19];
+  for(const h of hrs){
+   const key=o+"-"+h,st=new Date(d);st.setHours(h,0,0,0);
+   if(used.has(key)||st<=now||old.some(x=>x.t==+st))continue;
+   const a=h*60;
+   if(ev.some(e=>e.d==dj&&a<+e.f.slice(0,2)*60+ +e.f.slice(3)&&a+60>+e.s.slice(0,2)*60+ +e.s.slice(3)))continue;
+   used.add(key);out.push({id:Date.now()+"-"+out.length,t:+st,n:"Exercices : "+bag[k++%bag.length]});break}}
+ if(!out.length)return toast("Aucun créneau libre trouvé cette semaine");
+ S("yk_rm",old.concat(out));askNotif();toast(out.length+" séances programmées");agenda()}
+const $=s=>document.querySelector(s),VER="1.1.0",
+E=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])),
+md=s=>mathify(E(s)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/^- /gm,"• ").replace(/\n/g,"<br>"),
+L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},
+S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Mémoire de l’appareil pleine");return false}},
+tt=$("#tt");let tm;function toast(t){tt.textContent=t;tt.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>tt.classList.remove("on"),3200)}
+/* ---- Matières : ajouter une ligne ici suffit pour une mise à jour ---- */
+const EXO=[
+{id:"maths",n:"Mathématiques",e:"∑",a:"var(--v)",k:["Variance et écart-type","Table de vérité","Quantificateurs ∀ ∃","Ensembles et relations"],s:"Tu es un professeur de mathématiques patient (L1 Maths-Info : statistiques, logique, ensembles, algèbre). Explique pas à pas, donne la formule avant de l’appliquer, vérifie le résultat, puis propose un court exercice similaire."},
+{id:"expr",n:"Expression orale et écrite",e:"✎",a:"var(--y)",k:["Corriger mon texte","Tester ma grammaire","Sujet d’exposé oral","Plan de dissertation"],s:"Tu es un coach d’expression écrite et orale en français pour étudiant. Si on te donne un texte : version corrigée, fautes expliquées par catégorie, puis version plus claire. Pour un exposé dicté : évalue clarté, structure, registre, tics de langage, puis 3 conseils. Pour les exercices : une seule question à la fois, avec correction."},
+{id:"ang",n:"Anglais",e:"Aa",a:"var(--c)",k:["Corriger mon texte","Temps verbaux","Vocabulaire informatique","Conversation guidée"],s:"Tu es un professeur d’anglais pour un étudiant francophone de Maths-Info. Explications en français, exemples et exercices en anglais. Corrige les textes en expliquant chaque faute. En conversation : réponds en anglais simple, relance par une question et corrige brièvement. Exercices : une question à la fois."}];
+/* ---- IA : une clé par fournisseur ---- */
+const P={gemini:{s:"Ge",n:"Google Gemini (gratuit)",u:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",m:"gemini-2.5-flash",l:"aistudio.google.com/apikey"},
+groq:{s:"Gq",n:"Groq (gratuit)",u:"https://api.groq.com/openai/v1/chat/completions",m:"openai/gpt-oss-120b",l:"console.groq.com/keys"},
+openrouter:{s:"OR",n:"OpenRouter (modèles gratuits)",u:"https://openrouter.ai/api/v1/chat/completions",m:"meta-llama/llama-3.3-70b-instruct:free",l:"openrouter.ai/keys"},
+claude:{s:"Cl",n:"Claude (payant)",m:"claude-sonnet-5-5",l:"platform.claude.com"}};
+if(window.claude)P.app={s:"Cl",n:"Claude (sans clé, avec ton compte Claude)",m:"",l:"aucune clé"};
+const DP=window.claude?"app":"gemini";
+const cfg=()=>{const c=L("yk_cfg",{p:DP,keys:{},models:{}});if(!P[c.p])c.p=DP;c.keys=c.keys||{};c.models=c.models||{};return c};
+async function ai(msgs,pid){
+ const c=cfg(),id=pid||c.p,k=(c.keys[id]||"").trim();
+ if(id!="app"&&!k){openAI();throw{m:"Ajoute d’abord une clé pour « "+P[id].n+" »."}}
+ let last;
+ for(let t=0;t<3;t++){try{return await ai1(msgs,id,k,c)}catch(e){last=e;if(!e||!e.re)break;await new Promise(z=>setTimeout(z,1500*(t+1)))}}
+ throw last}
+async function ai1(msgs,id,k,c){
+ if(id=="app")return aiApp(msgs);
+ if(id!="gemini"&&id!="claude"&&msgs.some(m=>typeof m.content!="string"&&m.content.some(p=>p.img)))throw{m:"Cette IA ne lit pas les images : choisis Gemini ou Claude, ou écris le texte."};
+ const cl=id=="claude",model=c.models[id]||P[id].m,
+ part=p=>p.img?(cl?{type:"image",source:{type:"base64",media_type:p.img.slice(5,p.img.indexOf(";")),data:p.img.split(",")[1]}}:{type:"image_url",image_url:{url:p.img}}):{type:"text",text:p.text},
+ messages=msgs.map(m=>({role:m.role,content:typeof m.content=="string"?m.content:m.content.map(part)}));
+ const r=await fetch(cl?"https://api.anthropic.com/v1/messages":P[id].u,{method:"POST",headers:cl?{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}:{"content-type":"application/json",authorization:"Bearer "+k},body:JSON.stringify(cl?{model,max_tokens:2000,messages}:{model,messages})}).catch(()=>{throw{re:navigator.onLine!==false,m:"Pas de connexion : l’IA a besoin d’internet. Ton historique reste lisible hors ligne."}});
+ if(!r.ok){let m="";try{m=(await r.json()).error.message}catch(e){}const st=r.status;throw{re:st==429||st>=500,m:st==401||st==403?"Clé refusée : vérifie la clé de « "+P[id].n+" ».":st==404?"Modèle introuvable : change le modèle dans le choix de l’IA.":st==429?"Limite gratuite atteinte : attends un peu ou change d’IA.":"Erreur "+st+(m?" : "+m.slice(0,140):"")}}
+ const d=await r.json(),out=cl?(d.content||[]).filter(x=>x.type=="text").map(x=>x.text).join(""):((d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||"");
+ if(!String(out).trim())throw{re:1,m:"Réponse vide, réessaie."};
+ return out}
+async function aiApp(msgs){
+ let Sm=null;try{Sm=await claude.use("sample")}catch(e){}
+ if(!Sm)throw{m:"Claude n’est pas disponible ici. Ouvre Yekola+ depuis Claude, ou choisis une autre IA."};
+ const imgs=[],flat=msgs.map(m=>({role:m.role,content:typeof m.content=="string"?m.content:m.content.map(p=>p.img?(imgs.push(dataBlob(p.img)),"[image jointe]"):p.text).join("\n")})),o={cache:false};
+ if(imgs.length){let ok=false;try{ok=(await Sm.limits()).images}catch(e){}if(!ok)throw{m:"Les images ne sont pas acceptées ici : utilise la lecture de l’horaire en texte."};o.images=imgs.slice(-3)}
+ try{return(await Sm(flat,o)).text}catch(e){const cd=e&&e.code;throw{m:cd=="rate_limited"?"Limite Claude atteinte : réessaie dans un moment.":cd=="not_granted"?"Autorisation refusée pour Claude.":"Claude n’a pas répondu : "+((e&&e.message)||"erreur")}}}
+/* ---- Profil et historique (hors ligne) ---- */
+const PR=()=>L("yk_pr",null),H=()=>L("yk_h",[]);let hc=0;
+const prof=()=>{const p=PR();return p?"\nÉtudiant : "+p.p+" "+p.n+", "+p.a+" ans. Niveaux : "+EXO.map(x=>x.n+" "+((p.lv||{})[x.id]||"Débutant")).join(", ")+". Adapte la difficulté à ces niveaux.":""};
+function logH(s,q){const a=H(),e={id:Date.now()+"-"+hc++,t:Date.now(),s,q:q.slice(0,300),a:""};a.push(e);S("yk_h",a.slice(-300));return e.id}
+function ansH(id,t){const a=H(),e=a.find(x=>x.id==id);if(e){e.a=t.slice(0,1500);S("yk_h",a)}}
+/* ---- Images et PDF ---- */
+const shrink=(f,m,q)=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",q))};i.onerror=ko;i.src=r.result};r.readAsDataURL(f)});
+async function pdfText(f){const u="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";if(!window.pdfjsLib)await new Promise((ok,ko)=>{const s=document.createElement("script");s.src=u+"pdf.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)});pdfjsLib.GlobalWorkerOptions.workerSrc=u+"pdf.worker.min.js";const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t="";for(let i=1;i<=d.numPages;i++)t+=(await(await d.getPage(i)).getTextContent()).items.map(x=>x.str).join(" ")+"\n";return t}
+/* ---- Chat réutilisable (IA principale et exercices) ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function Chat(root,sys,lab,chips){
+ root.classList.add("chat");
+ root.innerHTML='<div class="ms"><div class="hi"><h2 class="wl">'+wel()+'</h2>Pose ta question, envoie une photo ou un fichier.</div></div><div class="cp"></div><div class="at" hidden></div><div class="cb"><div class="pp" hidden><button class="bf">'+IC.f+'Fichier</button><button class="bi">'+IC.i+'Image</button><button class="bc">'+IC.c+'Appareil photo</button></div><div class="rw"><button class="pl" aria-label="Ajouter">'+IC.p+'</button><textarea rows="1" placeholder="Écris ton message" aria-label="Message"></textarea><button class="ib bm" aria-label="Dictée vocale">'+IC.m+'</button><button class="ib bv" aria-label="Discussion vocale">'+IC.v+'</button><button class="sd" aria-label="Envoyer" hidden>'+IC.s+'</button></div></div><input class="fi" type="file" accept=".txt,.md,.csv,.json,.pdf" hidden><input class="ii" type="file" accept="image/*" hidden><input class="ic" type="file" accept="image/*" capture="environment" hidden>';
+ const q=s=>root.querySelector(s),ms=q(".ms"),ta=q("textarea"),at=q(".at"),bm=q(".bm"),bv=q(".bv");
+ let h=[],pend=[],busy=false,voice=false,rec=null;
+ const pp=q(".pp"),sd=q(".sd"),sync=()=>{const has=ta.value.trim()||pend.length;sd.hidden=!has;if(!voice)bv.hidden=!!has};
+ q(".pl").onclick=()=>{pp.hidden=!pp.hidden};ta.oninput=()=>{sync();ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,110)+"px"};ta.onfocus=()=>{pp.hidden=true};
+ [".bf",".bi",".bc"].forEach(x=>q(x).addEventListener("click",()=>{pp.hidden=true}));
+ const add=(r,t)=>{const h0=ms.querySelector(".hi");if(h0)h0.remove();const d=document.createElement("div");d.className="m "+r;d.innerHTML=md(t);ms.appendChild(d);ms.scrollTop=1e9;return d};
+ const draw=()=>{sync();at.hidden=!pend.length;at.innerHTML=pend.map((p,i)=>"<span>"+(p.img?"🖼️ ":"📄 ")+E(p.n)+' <b data-i="'+i+'">×</b></span>').join("")};
+ at.onclick=e=>{if(e.target.dataset.i){pend.splice(+e.target.dataset.i,1);draw()}};
+ (chips||[]).forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>send(t);q(".cp").appendChild(b)});
+ const listen=cb=>{if(!SR)return toast("Micro indisponible sur cet appareil");if(rec){rec.stop();return}rec=new SR();rec.lang="fr-FR";rec.onresult=e=>cb(e.results[0][0].transcript);rec.onend=()=>{rec=null;bm.classList.remove("on");if(voice&&!busy&&!(window.speechSynthesis&&speechSynthesis.speaking))listen(send)};bm.classList.add("on");try{rec.start()}catch(e){}};
+ const speak=t=>{if(!window.speechSynthesis)return listen(send);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*`#]/g,""));u.lang="fr-FR";u.onend=()=>{if(voice)listen(send)};speechSynthesis.speak(u)};
+ async function send(t){
+  t=(typeof t=="string"?t:ta.value).trim();if((!t&&!pend.length)||busy)return;ta.value="";ta.style.height="auto";
+  let txt=t,imgs=[];pend.forEach(p=>p.img?imgs.push({img:p.img}):txt+="\n\n[Fichier "+p.n+"]\n"+p.t);
+  const pre=h.length?"":sys()+prof()+"\n"+RULES+"\n\n",content=imgs.length?[{text:pre+txt},...imgs]:pre+txt;
+  add("me",t+(pend.length?"\n📎 "+pend.map(p=>p.n).join(", "):""));pend=[];draw();
+  h.push({role:"user",content});const id=logH(lab,t||"(fichier)");busy=true;
+  const d=add("ai","…");d.classList.add("ld");
+  try{const r=await ai(h);h.push({role:"assistant",content:r});d.classList.remove("ld");d.innerHTML=md(r);ansH(id,r);busy=false;if(voice)speak(r)}
+  catch(e){d.classList.remove("ld");d.innerHTML='<span class="er">'+E(e.m||"Erreur")+"</span>";h.pop();busy=false}
+  ms.scrollTop=1e9}
+ const fi=(s,fn)=>q(s).onchange=async e=>{for(const f of e.target.files)await fn(f);e.target.value="";draw()};
+ fi(".fi",async f=>{try{pend.push({n:f.name,t:(/pdf$/i.test(f.name)?await pdfText(f):await f.text()).slice(0,20000)})}catch(e){toast("Fichier illisible (un PDF demande internet la 1re fois)")}});
+ fi(".ii",async f=>pend.push({n:f.name,img:await shrink(f,1280,.8)}));fi(".ic",async f=>pend.push({n:"photo.jpg",img:await shrink(f,1280,.8)}));
+ q(".bf").onclick=()=>q(".fi").click();q(".bi").onclick=()=>q(".ii").click();q(".bc").onclick=()=>q(".ic").click();
+ bm.onclick=()=>listen(t=>{ta.value+=(ta.value?" ":"")+t});
+ bv.onclick=()=>{voice=!voice;bv.hidden=false;bv.classList.toggle("on",voice);if(voice){toast("Discussion vocale : parle, l’IA répond à voix haute");listen(send)}else{window.speechSynthesis&&speechSynthesis.cancel();rec&&rec.stop()}};
+ q(".sd").onclick=()=>send();ta.onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+}
+/* ---- Navigation avec glissade ---- */
+const V=["chat","agenda","exo","set"],NB=[...document.querySelectorAll("nav button")];
+function go(i){V.forEach((v,j)=>{const e=$("#"+v);e.classList.toggle("on",j==i);e.classList.toggle("l",j<i)});NB.forEach((b,j)=>b.classList.toggle("on",j==i));$("#ind").style.left=i*25+"%";$("#pg").classList.remove("on");if(i==1)agenda()}
+NB.forEach((b,i)=>b.onclick=()=>go(i));
+function page(t,fn,lock){const g=$("#pg");g.innerHTML='<div class="ph">'+(lock?"":'<button id="bk" aria-label="Retour">←</button>')+"<b>"+t+'</b></div><div class="pb"></div>';fn(g.querySelector(".pb"));g.classList.add("on");if(!lock)g.querySelector("#bk").onclick=()=>g.classList.remove("on")}
+/* ---- Exercices ---- */
+function exo(){const v=$("#exo");v.innerHTML='<h2>Exercices</h2><div class="gr">'+EXO.map((x,i)=>'<button class="cd" style="--a:'+x.a+'" data-i="'+i+'"><span>'+x.e+"</span><div><b>"+x.n+"</b><small>Questions, corrections, exercices guidés</small></div></button>").join("")+'<div class="cd x" style="--a:#555"><span>＋</span><div><b>Autres matières</b><small>Ajoutées lors des prochaines mises à jour</small></div></div></div>';
+ v.onclick=e=>{const b=e.target.closest(".cd[data-i]");if(!b)return;const x=EXO[+b.dataset.i];page(x.n,c=>{c.style.cssText="padding:0;display:flex";const r=document.createElement("div");r.style.cssText="flex:1;min-width:0;display:flex;flex-direction:column";c.appendChild(r);Chat(r,()=>x.s,x.n,x.k)})}}
+/* ---- Agenda, photo et rappels ---- */
+const DJ=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];let dsel=(new Date().getDay()+6)%7;
+const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+function nextC(ev){const n=new Date(),dj=(n.getDay()+6)%7,now=hm(n);let b=null,bd=9e9;ev.forEach(e=>{let k=(e.d-dj+7)%7;if(k==0&&e.s<=now)k=7;const x=k*1440+(+e.s.slice(0,2))*60+ +e.s.slice(3);if(x<bd){bd=x;b=e}});return b?"Prochain cours : <b>"+E(b.t)+"</b>, "+DJ[b.d]+" à "+b.s+(b.r?" en "+E(b.r):""):"Aucun cours enregistré pour l’instant."}
+function agenda(){const v=$("#agenda"),ev=EV(),rm=L("yk_rm",[]).filter(r=>!r.ok),ph=L("yk_ph",null),pre=L("yk_pre",15),day=ev.filter(e=>e.d==dsel).sort((a,b)=>a.s.localeCompare(b.s));
+ v.innerHTML='<h2>Mon agenda</h2><div class="nx">'+nextC(ev)+'</div><div class="dy">'+DJ.map((d,i)=>'<button data-d="'+i+'"'+(i==dsel?' class="on"':"")+">"+d+"</button>").join("")+"</div>"+
+ (day.length?day.map(e=>'<div class="it"><b>'+e.s+" – "+e.f+"</b><div><strong>"+E(e.t)+"</strong><small>"+E([e.r,e.p].filter(Boolean).join(", ")||"Salle et professeur non précisés")+'</small></div><i data-x="'+e.id+'" role="button" aria-label="Supprimer">×</i></div>').join(""):'<p class="mu">Aucun cours ce jour. Ajoute-en un ou lis ta photo d’horaire.</p>')+
+ '<details><summary>Ajouter un cours</summary><input id="ct" placeholder="Intitulé du cours"><label>Début<input id="cs" type="time"></label><label>Fin<input id="cf" type="time"></label><input id="cr" placeholder="Salle"><input id="cp" placeholder="Professeur"><button class="p w" id="ca">Ajouter au '+DJ[dsel].toLowerCase()+"</button></details>"+
+ '<h3>Mon horaire en photo</h3>'+(ph?'<div class="pt"><img src="'+ph+'" alt="Photo de mon horaire"></div><button class="p w" id="ax">Lire l’horaire avec l’IA</button>':'<p class="mu">Prends en photo ton emploi du temps : elle reste enregistrée sur ton téléphone.</p>')+
+ '<div class="rw"><button class="s w" id="pc">📷 Photographier</button><button class="s w" id="pg2">🖼️ Galerie</button></div><input id="fc" type="file" accept="image/*" capture="environment" hidden><input id="fg" type="file" accept="image/*" hidden>'+
+ '<details><summary>Lire l’horaire en texte (toutes les IA)</summary><textarea id="tx" rows="4" placeholder="Ex. : Lundi 8h-10h Algèbre, salle B12, Prof. Mbuyi ; Mardi 10h-12h Anglais…"></textarea><button class="p w" id="at">Lire le texte avec l’IA</button></details>'+'<h3>Programmer des exercices</h3><select id="rs">'+EXO.map(x=>"<option>"+x.n+"</option>").join("")+'</select><input id="rt" type="datetime-local"><button class="p w" id="ra">Programmer le rappel</button>'+'<details><summary>Planifier automatiquement ma semaine</summary><label>Heures d’exercices cette semaine<select id="ah"><option>3</option><option selected>5</option><option>7</option><option>10</option></select></label><button class="s w" id="ap">Placer mes séances dans mes créneaux libres</button></details>'+
+ '<label>Rappel avant chaque cours<select id="rp">'+[10,15,30,60].map(m=>"<option value="+m+(m==pre?" selected":"")+">"+m+" min</option>").join("")+"</select></label>"+
+ (rm.length?'<h3>Rappels à venir</h3>'+rm.sort((a,b)=>a.t-b.t).map(r=>'<div class="it"><b>'+new Date(r.t).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+"</b><div>"+E(r.n)+'</div><i data-y="'+r.id+'" role="button" aria-label="Supprimer">×</i></div>').join(""):"")}
+$("#agenda").onclick=async e=>{const t=e.target,v=$("#agenda"),g=i=>v.querySelector("#"+i);
+ if(t.dataset.d){dsel=+t.dataset.d;return agenda()}
+ if(t.dataset.x){S("yk_ev",EV().filter(x=>x.id!=t.dataset.x));return agenda()}
+ if(t.dataset.y){S("yk_rm",L("yk_rm",[]).filter(x=>x.id!=t.dataset.y));return agenda()}
+ if(t.id=="ca"){if(!g("ct").value.trim()||!g("cs").value||!g("cf").value)return toast("Remplis l’intitulé, le début et la fin");if(g("cf").value<=g("cs").value)return toast("La fin doit être après le début");const a=EV();a.push({id:Date.now()+"",d:dsel,s:g("cs").value,f:g("cf").value,t:g("ct").value.trim(),r:g("cr").value.trim(),p:g("cp").value.trim()});S("yk_ev",a);askNotif();return agenda()}
+ if(t.id=="pc")g("fc").click();if(t.id=="pg2")g("fg").click();
+ if(t.id=="ra"){const d=new Date(g("rt").value);if(isNaN(d))return toast("Choisis la date et l’heure");const a=L("yk_rm",[]);a.push({id:Date.now()+"",t:+d,n:"Exercices : "+g("rs").value});S("yk_rm",a);askNotif();toast("Rappel programmé");return agenda()}
+ if(t.id=="ax")return readPhoto();if(t.id=="at")return readText();if(t.id=="ap")return autoPlan();}
+$("#agenda").onchange=async e=>{const t=e.target;if(t.id=="rp")S("yk_pre",+t.value);if((t.id=="fc"||t.id=="fg")&&t.files[0]){S("yk_ph",await shrink(t.files[0],1400,.75));agenda()}};
+/* Rappels : notifications tant que l’application est ouverte */
+function askNotif(){try{if("Notification"in window&&Notification.permission=="default")Notification.requestPermission()}catch(e){}}
+function ring(t,b){toast("🔔 "+t+(b?" : "+b:""));try{navigator.vibrate&&navigator.vibrate(200);if("Notification"in window&&Notification.permission=="granted")new Notification(t,{body:b,icon:"icon-192.png"})}catch(e){}}
+setInterval(()=>{const n=new Date(),now=+n,rm=L("yk_rm",[]);let ch=false;rm.forEach(r=>{if(!r.ok&&r.t<=now){r.ok=1;ch=true;ring("Rappel",r.n)}});if(ch)S("yk_rm",rm.filter(r=>now-r.t<864e5));
+ const pre=L("yk_pre",15),dj=(n.getDay()+6)%7,key="yk_n"+n.toDateString(),done=L(key,[]);EV().forEach(e=>{if(e.d!=dj||done.includes(e.id))return;const st=new Date(n);st.setHours(+e.s.slice(0,2),+e.s.slice(3),0,0);const dt=st-now;if(dt>0&&dt<=pre*6e4){done.push(e.id);S(key,done);ring("Cours dans "+Math.ceil(dt/6e4)+" min",e.t+(e.r?", "+e.r:""))}})},20000);
+/* ---- Paramètres ---- */
+function formP(c,first,done){const p=PR()||{lv:{}},f=(id,l,v,t,x)=>"<label>"+l+'<input id="'+id+'" type="'+(t||"text")+'" value="'+E(v||"")+'" '+(x||"")+"></label>";
+ c.innerHTML='<p class="mu">'+(first?"À remplir une seule fois. ":"")+"Ces informations restent sur ton téléphone : aucun e-mail n’est envoyé, l’adresse sert à t’identifier. Ton prénom, ton âge et tes niveaux sont transmis à l’IA choisie pour adapter ses réponses.</p>"+f("fa","Nom",p.n,"text",'autocomplete="family-name"')+f("fb","Post-nom",p.pn)+f("fc2","Prénom",p.p,"text",'autocomplete="given-name"')+f("fd","Adresse e-mail",p.e,"email",'autocomplete="email"')+f("fe","Âge",p.a,"number",'min="5" max="99" inputmode="numeric"')+"<h3>Mon niveau par cours</h3>"+EXO.map(x=>"<label>"+x.n+'<select data-l="'+x.id+'">'+["Débutant","Intermédiaire","Avancé"].map(o=>"<option"+(((p.lv||{})[x.id]||"Débutant")==o?" selected":"")+">"+o+"</option>").join("")+"</select></label>").join("")+'<p class="er" id="fx"></p><button class="p w" id="fs">Enregistrer</button>';
+ c.querySelector("#fs").onclick=()=>{const g=i=>c.querySelector("#"+i).value.trim(),a=+g("fe"),o={n:g("fa"),pn:g("fb"),p:g("fc2"),e:g("fd"),a,lv:{}};c.querySelectorAll("[data-l]").forEach(s=>o.lv[s.dataset.l]=s.value);
+  if(!o.n||!o.pn||!o.p||!/^\S+@\S+\.\S+$/.test(o.e)||!(a>=5&&a<=99))return c.querySelector("#fx").textContent="Remplis le nom, le post-nom, le prénom, une adresse e-mail valide et un âge entre 5 et 99.";
+  S("yk_pr",o);hello();done&&done()}}
+function hello(){const p=PR();if(p)$("#hl").textContent="Bonjour, "+p.p;document.querySelectorAll(".wl").forEach(e=>e.textContent=wel())}
+function histP(c){const a=H().slice().reverse();c.innerHTML=a.length?a.map(e=>"<details><summary>"+E(e.q.slice(0,80))+"<small>"+E(e.s)+", "+new Date(e.t).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+'</small></summary><div class="m ai" style="max-width:100%;margin-top:8px">'+(e.a?md(e.a):"Pas de réponse enregistrée.")+"</div></details>").join("")+'<button class="s w" id="hx">Effacer l’historique</button>':'<p class="mu">Rien ici pour l’instant. Tes questions et les réponses de l’IA apparaîtront ici, même sans internet.</p>';
+ const b=c.querySelector("#hx");if(b)b.onclick=()=>{if(b.dataset.a){S("yk_h",[]);histP(c)}else{b.dataset.a=1;b.textContent="Touche encore pour confirmer"}}}
+function openAI(){page("Choix de l’IA",c=>{const g=cfg();let sel=g.p;
+ c.innerHTML='<p class="mu">Colle une clé pour chaque IA que tu veux utiliser, puis touche son nom pour l’activer.</p>'+Object.keys(P).map(id=>id=="app"?'<div class="pv" data-id="app"><button class="nm'+(id==sel?" on":"")+'">'+P[id].n+'</button><small>Aucune clé nécessaire : utilise ton compte Claude et ses limites.</small></div>':'<div class="pv" data-id="'+id+'"><button class="nm'+(id==sel?" on":"")+'">'+P[id].n+'</button><div class="rw"><input type="password" autocomplete="off" placeholder="Clé API" value="'+E(g.keys[id]||"")+'"><button class="s cl">Coller</button></div><small>Créer une clé : '+P[id].l+'</small><input class="md" placeholder="Modèle ('+P[id].m+')" value="'+E(g.models[id]||"")+'"></div>').join("")+'<button class="p w" id="as">Enregistrer</button>';
+ c.onclick=e=>{const b=e.target,bx=b.closest(".pv");if(!bx)return;if(b.classList.contains("nm")){sel=bx.dataset.id;c.querySelectorAll(".nm").forEach(x=>x.classList.toggle("on",x==b))}
+  if(b.classList.contains("cl"))navigator.clipboard&&navigator.clipboard.readText().then(t=>bx.querySelector("input").value=(t||"").trim()).catch(()=>bx.querySelector("input").focus())};
+ c.querySelector("#as").onclick=()=>{const n={p:sel,keys:{},models:{}};c.querySelectorAll(".pv").forEach(b=>{if(!b.querySelector("input"))return;const k=b.querySelector("input").value.trim(),m=b.querySelector(".md").value.trim();if(k)n.keys[b.dataset.id]=k;if(m)n.models[b.dataset.id]=m});
+  if(sel!="app"&&!n.keys[sel])return toast("Colle la clé de l’IA choisie");S("yk_cfg",n);fab();toast("IA active : "+P[sel].n);$("#pg").classList.remove("on")}})}
+function sett(){const R=[["👤","Mes informations",()=>page("Mes informations",c=>formP(c,false,()=>{toast("Informations enregistrées");$("#pg").classList.remove("on")}))],["🕘","Mon historique",()=>page("Mon historique",histP)],["🤖","Choix de l’IA et clés API",openAI],
+ ["🏷️","Ma version",()=>page("Ma version",c=>c.innerHTML="<h2>Yekola+ "+VER+'</h2><p class="mu">Glissement entre onglets, symboles mathématiques, agenda compatible avec toutes les IA, relances automatiques.</p><p>• Assistant IA avec plusieurs fournisseurs<br>• Agenda, photo d’horaire et rappels<br>• Exercices : maths, expression, anglais<br>• Historique lisible hors ligne</p>')],
+ ["ℹ️","À propos",()=>page("À propos",c=>c.innerHTML='<p>Yekola+ aide les étudiants de L1 LMD à organiser leur semaine et à réviser avec l’IA.</p><p class="mu">Tes informations, ton agenda et ton historique restent sur ton téléphone. Seules tes questions partent vers l’IA que tu as choisie, avec ta propre clé.</p>')]];
+ $("#set").innerHTML="<h2>Paramètres</h2>";R.forEach(r=>{const b=document.createElement("button");b.className="rr";b.innerHTML="<span>"+r[0]+"</span><b>"+r[1]+"</b>";b.onclick=r[2];$("#set").appendChild(b)})}
+/* ---- Bouton flottant déplaçable : changer d’IA et clés ---- */
+const fb=$("#fab");function fab(){fb.dataset.l=P[cfg().p].s}
+(function(){let p=L("yk_fab",{x:innerWidth-72,y:innerHeight-190}),m,sx,sy,ox,oy;const put=()=>{p.x=Math.max(6,Math.min(innerWidth-60,p.x));p.y=Math.max(70,Math.min(innerHeight-140,p.y));fb.style.transform="translate("+p.x+"px,"+p.y+"px)"};put();fab();
+ fb.onpointerdown=e=>{fb.setPointerCapture(e.pointerId);m=0;sx=e.clientX;sy=e.clientY;ox=p.x;oy=p.y;fb.classList.add("dr")};
+ fb.onpointermove=e=>{if(!fb.hasPointerCapture(e.pointerId))return;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6)m=1;p.x=ox+e.clientX-sx;p.y=oy+e.clientY-sy;put()};
+ fb.onpointerup=()=>{fb.classList.remove("dr");S("yk_fab",p);if(!m)openAI()}})();
+/* ---- Glissement gauche/droite entre les onglets ---- */
+(function(){let x0,y0,t0,on=0;const idx=()=>NB.findIndex(b=>b.classList.contains("on"));
+document.addEventListener("touchstart",e=>{on=e.touches.length==1&&!e.target.closest("textarea,input,select,.cp,.dy,details,#fab,.mx,.pp")&&!$("#pg").classList.contains("on");if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()}},{passive:true});
+document.addEventListener("touchend",e=>{if(!on)return;on=0;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy)&&Date.now()-t0<700){const i=idx()+(dx<0?1:-1);if(i>=0&&i<V.length)go(i)}},{passive:true})})();
+addEventListener("unhandledrejection",e=>{e.preventDefault();toast((e.reason&&e.reason.m)||"Petit souci, réessaie")});
+/* ---- Démarrage ---- */
+Chat($("#chat"),()=>"Tu es l’assistant d’étude de Yekola+ pour un étudiant de L1 LMD (maths, statistiques, informatique). Tutoie-le, réponds en français, clairement et sans te répéter.","Discussion IA",["Explique-moi une notion","Aide-moi à planifier ma semaine","Corrige mon texte"]);
+exo();sett();hello();agenda();
+setTimeout(()=>{const s=$("#sp");s.style.opacity=0;setTimeout(()=>{s.remove();if(!PR())page("Inscription",c=>formP(c,true,()=>{$("#pg").classList.remove("on");askNotif()}),true)},600)},2400);
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
